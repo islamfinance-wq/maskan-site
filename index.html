@@ -240,7 +240,12 @@ footer .logo{color:#fff}
 <style>
 dialog{border:0;border-radius:22px;padding:0;max-width:min(760px,94vw);width:100%;max-height:92vh;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(10,12,15,.7)}
-dialog .ph svg{aspect-ratio:16/9}
+dialog .ph svg{aspect-ratio:3/2}
+dialog .ph img{cursor:zoom-in}
+.zbtn{position:absolute;z-index:2;bottom:14px;inset-inline-end:14px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.95);color:#14171a;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+#zm{max-width:100vw;max-height:100vh;width:100vw;height:100vh;border-radius:0;background:#0a0c0f;padding:0}
+#zm img{width:100%;height:100%;object-fit:contain;display:block}
+#zm .x{top:16px;inset-inline-end:16px}
 .db{padding:26px;display:grid;gap:12px}
 .x{position:absolute;z-index:2;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#14171a;font-size:24px;cursor:pointer}
 .dg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0}
@@ -251,6 +256,7 @@ dialog .ph svg{aspect-ratio:16/9}
 .dact{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 </style>
 <dialog id="dlg"><button class="x" id="dx" aria-label="إغلاق">×</button><div id="dbody"></div></dialog>
+<dialog id="zm"><button class="x" id="zx" aria-label="إغلاق">×</button><img id="zimg" alt=""></dialog>
 
 <script>
 {
@@ -310,6 +316,9 @@ $('cityGrid').addEventListener('click',e=>{const b=e.target.closest('.city');if(
 $('favBtn').addEventListener('click',()=>{onlyFav=true;draw();$('list').scrollIntoView()});
 function openP(o){
  $('dbody').innerHTML=`${pic(o.img,o.n,o.t,o.k,1400)}<div class="db"><span class="kick" style="margin:0">${o.t} ${o.m==='بيع'?'للبيع':'للإيجار'}</span><h3 style="font-size:26px;margin:0">${o.n}</h3><span class="loc">${I('pin',16)}${o.c}، حي ${o.d}</span><span class="pr" style="font-size:28px">${price(o)}</span><div class="dg"><div><b>${ar(o.a)}</b><span>م²</span></div><div><b>${o.r?ar(o.r):'—'}</b><span>غرف</span></div><div><b>${o.ba?ar(o.ba):'—'}</b><span>دورات مياه</span></div><div><b>${o.m==='بيع'?ar(o.p/o.a):ar(o.p/12)}</b><span>${o.m==='بيع'?'ريال / م²':'ريال / شهر'}</span></div></div><div class="feat">${o.f.map(f=>`<span>${f}</span>`).join('')}</div><div class="dact"><a class="btn br" href="#sell" id="tosell">اطلب زيارة</a>${o.m==='بيع'&&o.t!=='أرض'?`<button class="btn ln" id="tocalc">احسب القسط</button>`:''}</div></div>`;
+ $('dbody').firstElementChild.insertAdjacentHTML('beforeend',`<button class="zbtn" id="zopen" aria-label="عرض الصورة كاملة">⤢ عرض الصورة كاملة</button>`);
+ const zo=()=>{$('zimg').src=U(o.img);$('zimg').alt=o.n;$('zm').showModal()};
+ $('zopen').onclick=zo;const di=$('dbody').querySelector('.ph img');if(di)di.onclick=zo;
  $('dlg').showModal();
  const tc=$('tocalc');if(tc)tc.onclick=()=>{$('cp').value=Math.min(5000000,o.p);calc();$('dlg').close();$('calc').scrollIntoView()};
  $('tosell').onclick=()=>$('dlg').close();
@@ -317,6 +326,8 @@ function openP(o){
 $('cards').addEventListener('click',e=>{const h=e.target.closest('.hrt');if(h){e.stopPropagation();const id=+h.dataset.f;favs.has(id)?favs.delete(id):favs.add(id);saveFav();h.setAttribute('aria-pressed',favs.has(id));if(onlyFav)draw();return}const c=e.target.closest('.cd');if(c)openP(P.find(p=>p.id==c.dataset.id))});
 $('cards').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('cd'))openP(P.find(p=>p.id==e.target.dataset.id))});
 $('dx').onclick=()=>$('dlg').close();
+$('zx').onclick=()=>$('zm').close();
+$('zm').addEventListener('click',e=>{if(e.target!==$('zx'))$('zm').close()});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 draw();
 
