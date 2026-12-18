@@ -55,7 +55,10 @@ void main() {
       expect(Directionality.of(t.element(find.text('Buy'))), TextDirection.ltr);
 
       // التفاصيل + الصورة كاملة
-      await t.tap(find.descendant(of: find.byType(PropertyCard).first, matching: find.byType(Image)));
+      final card = find.descendant(of: find.byType(PropertyCard).first, matching: find.byType(Image));
+      await t.ensureVisible(card);
+      await t.pumpAndSettle();
+      await t.tap(card);
       await t.pumpAndSettle();
       expect(find.text('Request a viewing'), findsOneWidget);
       await t.tap(find.text('View full photo'));
@@ -79,6 +82,8 @@ void main() {
       await t.pumpAndSettle();
 
       // خروج ودخول تاني
+      await t.ensureVisible(find.text('Sign out'));
+      await t.pumpAndSettle();
       await t.tap(find.text('Sign out'));
       await t.pumpAndSettle();
       expect(s.me, isNull);
