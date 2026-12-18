@@ -89,7 +89,7 @@ select,input,textarea{font:inherit;font-size:16px;min-height:48px;border-radius:
 <div class="hb">
 <div class="ph" id="heroPh"></div>
 <div class="hc">
-<h1>بيتك الجاي في الشرقية، خلينا نلاقيه سوا</h1>
+<h1>منزلك القادم في المنطقة الشرقية، دعنا نساعدك في العثور عليه</h1>
 <p>فلل وشقق وأراضي مختارة في الخبر والدمام والظهران، للبيع والإيجار.</p>
 <form class="find" id="find">
 <div class="seg" role="group" aria-label="بيع أو إيجار"><button type="button" data-m="بيع" aria-pressed="true">شراء</button><button type="button" data-m="إيجار" aria-pressed="false">إيجار</button></div>
@@ -121,7 +121,7 @@ select,input,textarea{font:inherit;font-size:16px;min-height:48px;border-radius:
 .city i{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-style:normal;font-size:20px}
 </style>
 <section id="cities" style="padding-bottom:0"><div class="w">
-<div class="head"><div><span class="kick">تصفّح حسب المدينة</span><h2>اختار المدينة اللي تناسبك</h2></div></div>
+<div class="head"><div><span class="kick">تصفّح حسب المدينة</span><h2>اختر المدينة المناسبة لك</h2></div></div>
 <div class="cities" id="cityGrid"></div>
 </div></section>
 
@@ -178,7 +178,7 @@ input[type=range]{accent-color:var(--br);min-height:auto;padding:0;border:0;back
 <section class="calc" id="calc"><div class="w cw">
 <div>
 <span class="kick">حاسبة التمويل العقاري</span>
-<h2>اعرف قسطك الشهري قبل ما تقرر</h2>
+<h2>اعرف قسطك الشهري قبل اتخاذ القرار</h2>
 <p class="sub">حساب تقديري بنسبة ربح ثابتة. العرض النهائي يحدده البنك حسب راتبك والتزاماتك.</p>
 <div class="cf">
 <label><span class="row">سعر العقار <b id="vp"></b></span><input type="range" id="cp" min="300000" max="5000000" step="50000" value="1500000"></label>
@@ -211,8 +211,8 @@ input[type=range]{accent-color:var(--br);min-height:auto;padding:0;border:0;back
 <section id="sell"><div class="w sw">
 <div>
 <span class="kick">لأصحاب العقارات</span>
-<h2>عندك عقار؟ اعرضه معانا</h2>
-<p class="sub">ابعت بيانات عقارك وفريقنا يتواصل معاك لتقييمه وتصويره ونشره.</p>
+<h2>لديك عقار؟ اعرضه معنا</h2>
+<p class="sub">أرسل بيانات عقارك وسيتواصل معك فريقنا لتقييمه وتصويره ونشره.</p>
 <div class="pts">
 <div><b>١</b><div><h3>تقييم سعر مجاني</h3><p>حسب الحي والمساحة وأسعار الصفقات القريبة.</p></div></div>
 <div><b>٢</b><div><h3>تصوير وإعلان احترافي</h3><p>صور وفيديو للعقار ونشر على المنصات.</p></div></div>
@@ -312,21 +312,21 @@ const nm=o=>L==='ar'?o.n:o.ne;
 // ===== نصوص الصفحة الثابتة =====
 const T={
 'مسكن':'Maskan','للعقارات':'Real Estate','العقارات':'Properties','المدن':'Cities','التمويل':'Finance','اعرض عقارك':'List your property','المفضلة':'Favorites',
-'بيتك الجاي في الشرقية، خلينا نلاقيه سوا':"Your next home in the Eastern Province — let's find it together",
+'منزلك القادم في المنطقة الشرقية، دعنا نساعدك في العثور عليه':"Your next home in the Eastern Province — let's find it together",
 'فلل وشقق وأراضي مختارة في الخبر والدمام والظهران، للبيع والإيجار.':'Selected villas, apartments and land in Khobar, Dammam and Dhahran, for sale and rent.',
 'بيع أو إيجار':'Buy or rent','شراء':'Buy','إيجار':'Rent','المدينة':'City','الكل':'All','الخبر':'Khobar','الدمام':'Dammam','الظهران':'Dhahran',
 'نوع العقار':'Property type','فيلا':'Villa','شقة':'Apartment','دوبلكس':'Duplex','أرض':'Land','غرف النوم':'Bedrooms','أي عدد':'Any',
 '٢ وأكثر':'2+','٣ وأكثر':'3+','٤ وأكثر':'4+','٥ وأكثر':'5+','بحث':'Search',
 'عقارات بصكوك إلكترونية':'Properties with electronic deeds','زيارات بمواعيد مرنة':'Viewings at flexible times','متابعة حتى الإفراغ':'Support until title transfer',
 'موقع تجريبي: المكتب والعقارات والأسعار وهمية، والصور من Unsplash للتوضيح فقط.':'Demo site: the agency, listings and prices are fictional; photos are from Unsplash for illustration only.',
-'تصفّح حسب المدينة':'Browse by city','اختار المدينة اللي تناسبك':'Choose the city that suits you','عقارات للبيع':'Properties for sale','ترتيب':'Sort',
+'تصفّح حسب المدينة':'Browse by city','اختر المدينة المناسبة لك':'Choose the city that suits you','عقارات للبيع':'Properties for sale','ترتيب':'Sort',
 'الأحدث':'Newest','السعر: الأقل':'Price: low to high','السعر: الأعلى':'Price: high to low','المساحة: الأكبر':'Area: largest',
-'حاسبة التمويل العقاري':'Mortgage calculator','اعرف قسطك الشهري قبل ما تقرر':'Know your monthly payment before you decide',
+'حاسبة التمويل العقاري':'Mortgage calculator','اعرف قسطك الشهري قبل اتخاذ القرار':'Know your monthly payment before you decide',
 'حساب تقديري بنسبة ربح ثابتة. العرض النهائي يحدده البنك حسب راتبك والتزاماتك.':'An estimate at a fixed profit rate. The final offer is set by the bank based on your salary and commitments.',
 'سعر العقار':'Property price','الدفعة الأولى':'Down payment','مدة التمويل':'Term','نسبة الربح السنوية':'Annual profit rate',
 'القسط الشهري التقريبي':'Estimated monthly payment','أصل التمويل':'Loan amount','إجمالي الأرباح':'Total profit','إجمالي المدفوع':'Total paid',
-'لأصحاب العقارات':'For property owners','عندك عقار؟ اعرضه معانا':'Have a property? List it with us',
-'ابعت بيانات عقارك وفريقنا يتواصل معاك لتقييمه وتصويره ونشره.':'Send us your property details and our team will contact you to value, photograph and list it.',
+'لأصحاب العقارات':'For property owners','لديك عقار؟ اعرضه معنا':'Have a property? List it with us',
+'أرسل بيانات عقارك وسيتواصل معك فريقنا لتقييمه وتصويره ونشره.':'Send us your property details and our team will contact you to value, photograph and list it.',
 '١':'1','٢':'2','٣':'3','تقييم سعر مجاني':'Free valuation','حسب الحي والمساحة وأسعار الصفقات القريبة.':'Based on the district, size and nearby sale prices.',
 'تصوير وإعلان احترافي':'Professional photos and ads','صور وفيديو للعقار ونشر على المنصات.':'Photos and video of the property, posted on major platforms.',
 'تنسيق الزيارات والتفاوض والإجراءات.':'We arrange viewings, negotiation and paperwork.',
@@ -363,7 +363,7 @@ let users=store.get('maskanUsers',{}),me=store.get('maskanMe',null);
 if(me&&!users[me])me=null;
 async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('maskan:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return'x'+h}}
 let afterLogin=null;
-function needLogin(then){if(me)return then();afterLogin=then;openAuth('in',tr('سجّل دخولك الأول عشان تكمّل.','Please sign in to continue.'))}
+function needLogin(then){if(me)return then();afterLogin=then;openAuth('in',tr('يُرجى تسجيل الدخول للمتابعة.','Please sign in to continue.'))}
 function openAuth(mode,msg){
  const up=mode==='up';
  $('abody').innerHTML=`<div class="auth"><h3>${up?tr('إنشاء حساب','Create account'):tr('تسجيل الدخول','Sign in')}</h3>${msg?`<p class="amsg">${msg}</p>`:''}
@@ -372,15 +372,15 @@ function openAuth(mode,msg){
  <label>${tr('كلمة المرور','Password')}<input id="ap" type="password" autocomplete="${up?'new-password':'current-password'}" dir="ltr" minlength="6" required></label>
  <p class="aerr" id="aerr" role="alert"></p>
  <button class="btn" type="submit">${up?tr('إنشاء الحساب','Create account'):tr('دخول','Sign in')}</button></form>
- <p class="asw">${up?tr('عندك حساب؟','Have an account?'):tr('معندكش حساب؟','No account yet?')} <button type="button" id="asw">${up?tr('سجّل دخول','Sign in'):tr('اعمل حساب جديد','Create one')}</button></p>
- <p class="note" style="margin:0">${tr('تجربة: الحساب بيتحفظ على الجهاز ده بس، مش على سيرفر.','Demo: the account is saved on this device only, not on a server.')}</p></div>`;
+ <p class="asw">${up?tr('لديك حساب؟','Have an account?'):tr('ليس لديك حساب؟','No account yet?')} <button type="button" id="asw">${up?tr('تسجيل الدخول','Sign in'):tr('إنشاء حساب جديد','Create one')}</button></p>
+ <p class="note" style="margin:0">${tr('نسخة تجريبية: يُحفظ الحساب على هذا الجهاز فقط، وليس على خادم.','Demo: the account is saved on this device only, not on a server.')}</p></div>`;
  $('asw').onclick=()=>openAuth(up?'in':'up');
  $('aform').onsubmit=async e=>{e.preventDefault();const em=$('ae').value.trim().toLowerCase(),pw=$('ap').value,err=m=>$('aerr').textContent=m;
-  if(!/^\S+@\S+\.\S+$/.test(em))return err(tr('اكتب بريد إلكتروني صحيح.','Enter a valid email.'));
-  if(pw.length<6)return err(tr('كلمة المرور لازم تبقى ٦ حروف أو أكتر.','Password must be at least 6 characters.'));
+  if(!/^\S+@\S+\.\S+$/.test(em))return err(tr('يُرجى إدخال بريد إلكتروني صحيح.','Enter a valid email.'));
+  if(pw.length<6)return err(tr('يجب ألا تقل كلمة المرور عن ٦ أحرف.','Password must be at least 6 characters.'));
   const h=await hash(pw);
-  if(up){const n=$('an').value.trim();if(!n)return err(tr('اكتب اسمك.','Enter your name.'));if(users[em])return err(tr('البريد ده عليه حساب بالفعل. سجّل دخول.','This email already has an account. Sign in instead.'));users[em]={n,h,favs:[]};store.set('maskanUsers',users)}
-  else if(!users[em]||users[em].h!==h)return err(tr('البريد أو كلمة المرور غلط.','Wrong email or password.'));
+  if(up){const n=$('an').value.trim();if(!n)return err(tr('يُرجى إدخال الاسم.','Enter your name.'));if(users[em])return err(tr('يوجد حساب مسجّل بهذا البريد بالفعل. يُرجى تسجيل الدخول.','This email already has an account. Sign in instead.'));users[em]={n,h,favs:[]};store.set('maskanUsers',users)}
+  else if(!users[em]||users[em].h!==h)return err(tr('البريد الإلكتروني أو كلمة المرور غير صحيحة.','Wrong email or password.'));
   me=em;store.set('maskanMe',me);$('auth').close();onUser();const f=afterLogin;afterLogin=null;if(f)f()};
  if(!$('auth').open)$('auth').showModal();(up?$('an'):$('ae')).focus();
 }
@@ -412,7 +412,7 @@ function draw(){
  R.sort((a,b)=>so==='lo'?a.p-b.p:so==='hi'?b.p-a.p:so==='a'?b.a-a.a:b.id-a.id);
  $('ttl').textContent=onlyFav?tr('المفضلة','Favorites'):(mode==='بيع'?tr('عقارات للبيع','Properties for sale'):tr('عقارات للإيجار','Properties for rent'))+(c!=='الكل'?tr(' في ',' in ')+w(c):'');
  $('cnt').textContent=L==='ar'?`${ar(R.length)} عقار`:`${R.length} ${R.length===1?'property':'properties'}`;
- $('cards').innerHTML=R.length?R.map(o=>`<article class="cd" data-id="${o.id}" tabindex="0"><div class="im">${pic(o.img,nm(o),o.t,o.k)}<div class="bdg"><span>${o.m==='بيع'?tr('للبيع','For sale'):tr('للإيجار','For rent')}</span>${o.nw?`<span class="n">${tr('جديد','New')}</span>`:''}</div><button class="hrt" data-f="${o.id}" aria-label="${tr('أضف للمفضلة','Add to favorites')}" aria-pressed="${favs.has(o.id)}">${I('heart',20)}</button></div><div class="cb"><span class="pr">${price(o)}</span><h3>${nm(o)}</h3><span class="loc">${I('pin',16)}${loc(o)}</span><div class="sp">${specs(o)}</div></div></article>`).join(''):`<div class="none">${onlyFav?tr('لسه مضفتش عقارات للمفضلة. اضغط على القلب في أي عقار.','No favorites yet. Tap the heart on any property.'):tr('مفيش عقارات بالمواصفات دي. جرّب تغيّر الفلاتر.','No properties match. Try changing the filters.')}</div>`;
+ $('cards').innerHTML=R.length?R.map(o=>`<article class="cd" data-id="${o.id}" tabindex="0"><div class="im">${pic(o.img,nm(o),o.t,o.k)}<div class="bdg"><span>${o.m==='بيع'?tr('للبيع','For sale'):tr('للإيجار','For rent')}</span>${o.nw?`<span class="n">${tr('جديد','New')}</span>`:''}</div><button class="hrt" data-f="${o.id}" aria-label="${tr('أضف للمفضلة','Add to favorites')}" aria-pressed="${favs.has(o.id)}">${I('heart',20)}</button></div><div class="cb"><span class="pr">${price(o)}</span><h3>${nm(o)}</h3><span class="loc">${I('pin',16)}${loc(o)}</span><div class="sp">${specs(o)}</div></div></article>`).join(''):`<div class="none">${onlyFav?tr('لم تُضف أي عقار إلى المفضلة بعد. اضغط على أيقونة القلب في أي عقار.','No favorites yet. Tap the heart on any property.'):tr('لا توجد عقارات مطابقة لهذه المواصفات. جرّب تغيير خيارات البحث.','No properties match. Try changing the filters.')}</div>`;
 }
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;onlyFav=false;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 ['fc','fr','sort'].forEach(i=>$(i).addEventListener('change',()=>{onlyFav=false;draw()}));
@@ -447,7 +447,7 @@ function calc(){
 }
 ['cp','cd','cy','cr'].forEach(i=>$(i).addEventListener('input',calc));
 
-$('sform').addEventListener('submit',e=>{e.preventDefault();needLogin(()=>{const d=document.createElement('div');d.className='done';d.innerHTML=`<h3></h3><p style="color:#aab1ba;margin:0">${tr('(تجربة) في الموقع الحقيقي هتوصل البيانات للمكتب ويتواصلوا معاك خلال يوم عمل.','(Demo) On a real site, your details would reach the office and they would contact you within one working day.')}</p>`;d.querySelector('h3').textContent=tr('شكراً يا ','Thank you, ')+$('sn').value+tr('، وصلنا طلبك',' — we received your request');$('swrap').replaceChildren(d)})});
+$('sform').addEventListener('submit',e=>{e.preventDefault();needLogin(()=>{const d=document.createElement('div');d.className='done';d.innerHTML=`<h3></h3><p style="color:#aab1ba;margin:0">${tr('(نسخة تجريبية) في الموقع الفعلي تصل البيانات إلى المكتب، ويتم التواصل معك خلال يوم عمل.','(Demo) On a real site, your details would reach the office and they would contact you within one working day.')}</p>`;d.querySelector('h3').textContent=tr('شكراً ','Thank you, ')+$('sn').value+tr('، تم استلام طلبك',' — we received your request');$('swrap').replaceChildren(d)})});
 
 // ===== تبديل اللغة =====
 function setLang(l){

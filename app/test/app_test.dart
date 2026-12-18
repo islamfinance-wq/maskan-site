@@ -20,9 +20,9 @@ void main() {
     testWidgets('full flow on ${size.width.toInt()}px', (t) async {
       final s = await start(t, size);
 
-      // أول فتح: شاشة الدخول وفيها "كمّل كزائر"
-      expect(find.text('كمّل كزائر'), findsOneWidget);
-      await t.tap(find.text('كمّل كزائر'));
+      // أول فتح: شاشة الدخول وفيها "المتابعة كزائر"
+      expect(find.text('المتابعة كزائر'), findsOneWidget);
+      await t.tap(find.text('المتابعة كزائر'));
       await t.pumpAndSettle();
       expect(find.text('شراء'), findsOneWidget);
       expect(find.byType(PropertyCard), findsWidgets);
@@ -30,17 +30,17 @@ void main() {
       // القلب بيطلب تسجيل دخول
       await t.tap(find.descendant(of: find.byType(PropertyCard).first, matching: find.byType(FavButton)));
       await t.pumpAndSettle();
-      expect(find.text('سجّل دخولك الأول عشان تكمّل.'), findsOneWidget);
+      expect(find.text('يُرجى تسجيل الدخول للمتابعة.'), findsOneWidget);
 
       // باسورد قصير = رسالة خطأ
-      await t.tap(find.text('اعمل حساب جديد'));
+      await t.tap(find.text('إنشاء حساب جديد'));
       await t.pumpAndSettle();
       await t.enterText(find.byType(TextField).at(0), 'إسلام');
       await t.enterText(find.byType(TextField).at(1), 'a@b.com');
       await t.enterText(find.byType(TextField).at(2), '123');
       await t.tap(find.text('إنشاء الحساب'));
       await t.pumpAndSettle();
-      expect(find.text('كلمة المرور لازم تبقى ٦ حروف أو أكتر.'), findsOneWidget);
+      expect(find.text('يجب ألا تقل كلمة المرور عن ٦ أحرف.'), findsOneWidget);
 
       await t.enterText(find.byType(TextField).at(2), '123456');
       await t.tap(find.text('إنشاء الحساب'));
