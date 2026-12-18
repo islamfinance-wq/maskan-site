@@ -61,11 +61,22 @@ void main() {
       await t.tap(card);
       await t.pumpAndSettle();
       expect(find.text('Request a viewing'), findsOneWidget);
-      await t.tap(find.text('View full photo'));
+      // معرض الصور: ٥ صور، والسحب لليسار بيجيب الصورة التانية
+      expect(find.text('1 / 5'), findsOneWidget);
+      await t.fling(find.byType(PageView), const Offset(-300, 0), 1000);
       await t.pumpAndSettle();
-      expect(find.byType(InteractiveViewer), findsOneWidget);
+      expect(find.text('2 / 5'), findsOneWidget);
+      // ملء الشاشة بيفتح على نفس الصورة، والسحب فيه شغال، والرجوع بيحافظ على مكانك
+      await t.tap(find.byTooltip('View full photo'));
+      await t.pumpAndSettle();
+      expect(find.byType(InteractiveViewer), findsWidgets);
+      expect(find.text('2 / 5'), findsOneWidget);
+      await t.fling(find.byType(PageView), const Offset(-300, 0), 1000);
+      await t.pumpAndSettle();
+      expect(find.text('3 / 5'), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();
+      expect(find.text('3 / 5'), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();
 
