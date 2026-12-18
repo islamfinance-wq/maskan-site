@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="مسكن">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>مسكن للعقارات</title>
-<meta name="claude:search" content="موقع عقارات تجريبي احترافي باللغة العربية لمكتب عقاري وهمي في المنطقة الشرقية بالسعودية. واجهة بصورة فيلا كبيرة وشريط بحث، تصفح حسب المدينة، بطاقات عقارات بصور وأيقونات ومفضلة، نافذة تفاصيل، حاسبة تمويل عقاري، ونموذج لعرض عقارك. أبيض وأسود فحمي مع لون برونزي.">
+<meta name="claude:search" content="موقع عقارات تجريبي باللغتين العربية والإنجليزية لمكتب عقاري وهمي في المنطقة الشرقية بالسعودية، فيه تسجيل دخول تجريبي، بحث وفلترة لعقارات بصور، مفضلة، نافذة تفاصيل، حاسبة تمويل ونموذج لعرض عقار. Bilingual Arabic/English demo real estate site with demo sign-in.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -49,11 +49,18 @@ nav a:hover{color:var(--ink);background:var(--soft)}
 .fav b:empty{display:none}
 @media(max-width:900px){nav{display:none}}
 @media(max-width:480px){.hr .btn{display:none}}
+.lng,.ubtn{min-height:46px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 14px Alexandria,"IBM Plex Sans Arabic",sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.uw{position:relative}.av{width:26px;height:26px;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;font-size:13px}
+.un{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:600px){.un{display:none}.ubtn,.lng{padding:0 10px}}
+.umenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:20;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.18);display:grid}
+.umenu[hidden]{display:none}.um1{padding:10px 12px;font-weight:600;border-bottom:1px solid var(--line);margin-bottom:4px;display:grid}.um1 small{color:var(--mut);font-weight:400;text-align:start}
+.umenu button{min-height:44px;text-align:start;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}.umenu button:hover{background:var(--soft)}
 </style>
 <header><div class="w">
 <a class="logo" href="#top"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#14171a"/><path d="M8 17 17 9l9 8v9H8z" fill="none" stroke="#a9824a" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 26v-6h6v6" fill="none" stroke="#fff" stroke-width="2.2"/></svg><span>مسكن<small>للعقارات</small></span></a>
 <nav><a href="#list">العقارات</a><a href="#cities">المدن</a><a href="#calc">التمويل</a><a href="#sell">اعرض عقارك</a></nav>
-<div class="hr"><button class="fav" id="favBtn" aria-label="المفضلة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg><b id="favN"></b></button><a class="btn" href="#sell">اعرض عقارك</a></div>
+<div class="hr"><button class="lng" id="lng" type="button">EN</button><div class="uw"><button class="ubtn" id="ubtn" type="button"></button><div class="umenu" id="umenu" hidden></div></div><button class="fav" id="favBtn" aria-label="المفضلة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg><b id="favN"></b></button><a class="btn" href="#sell">اعرض عقارك</a></div>
 </div></header>
 
 <style>
@@ -86,8 +93,8 @@ select,input,textarea{font:inherit;font-size:16px;min-height:48px;border-radius:
 <p>فلل وشقق وأراضي مختارة في الخبر والدمام والظهران، للبيع والإيجار.</p>
 <form class="find" id="find">
 <div class="seg" role="group" aria-label="بيع أو إيجار"><button type="button" data-m="بيع" aria-pressed="true">شراء</button><button type="button" data-m="إيجار" aria-pressed="false">إيجار</button></div>
-<label class="fld"><span>المدينة</span><select id="fc"><option>الكل</option><option>الخبر</option><option>الدمام</option><option>الظهران</option></select></label>
-<label class="fld"><span>نوع العقار</span><select id="ft"><option>الكل</option><option>فيلا</option><option>شقة</option><option>دوبلكس</option><option>أرض</option></select></label>
+<label class="fld"><span>المدينة</span><select id="fc"><option value="الكل">الكل</option><option value="الخبر">الخبر</option><option value="الدمام">الدمام</option><option value="الظهران">الظهران</option></select></label>
+<label class="fld"><span>نوع العقار</span><select id="ft"><option value="الكل">الكل</option><option value="فيلا">فيلا</option><option value="شقة">شقة</option><option value="دوبلكس">دوبلكس</option><option value="أرض">أرض</option></select></label>
 <label class="fld"><span>غرف النوم</span><select id="fr"><option value="0">أي عدد</option><option value="2">٢ وأكثر</option><option value="3">٣ وأكثر</option><option value="4">٤ وأكثر</option><option value="5">٥ وأكثر</option></select></label>
 <button class="btn br" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>بحث</button>
 </form>
@@ -215,8 +222,8 @@ input[type=range]{accent-color:var(--br);min-height:auto;padding:0;border:0;back
 <div id="swrap">
 <form class="sf" id="sform">
 <div class="two"><label>الاسم<input id="sn" required></label><label>الجوال<input id="sph" type="tel" inputmode="tel" required></label></div>
-<div class="two"><label>نوع العقار<select id="st"><option>فيلا</option><option>شقة</option><option>دوبلكس</option><option>أرض</option></select></label><label>الغرض<select id="sm"><option>بيع</option><option>إيجار</option></select></label></div>
-<div class="two"><label>المدينة<select id="sc"><option>الخبر</option><option>الدمام</option><option>الظهران</option></select></label><label>الحي<input id="sd" placeholder="مثال: العليا"></label></div>
+<div class="two"><label>نوع العقار<select id="st"><option value="فيلا">فيلا</option><option value="شقة">شقة</option><option value="دوبلكس">دوبلكس</option><option value="أرض">أرض</option></select></label><label>الغرض<select id="sm"><option value="بيع">بيع</option><option value="إيجار">إيجار</option></select></label></div>
+<div class="two"><label>المدينة<select id="sc"><option value="الخبر">الخبر</option><option value="الدمام">الدمام</option><option value="الظهران">الظهران</option></select></label><label>الحي<input id="sd" placeholder="مثال: العليا"></label></div>
 <label>ملاحظات<textarea id="sx" rows="3" placeholder="المساحة، عدد الغرف، السعر المتوقع"></textarea></label>
 <button class="btn" type="submit">إرسال الطلب</button>
 <p class="note" style="margin:0">في النسخة التجريبية البيانات لا تُرسل فعلياً.</p>
@@ -253,6 +260,10 @@ dialog .ph img{cursor:zoom-in}
 #zm{max-width:100vw;max-height:100vh;width:100vw;height:100vh;border-radius:0;background:#0a0c0f;padding:0}
 #zm img{width:100%;height:100%;object-fit:contain;display:block}
 #zm .x{top:16px;inset-inline-end:16px}
+.adlg{max-width:min(440px,94vw)}.auth{padding:34px 28px 26px;display:grid;gap:14px}.auth h3{font:700 24px Alexandria,sans-serif;margin:0}
+.auth form{display:grid;gap:14px}.auth label{display:grid;gap:6px;font-weight:500;font-size:15px}.amsg{margin:0;color:var(--br);font-weight:600}
+.aerr{margin:0;color:#c0392b;font-size:14px;min-height:1em}.aerr:empty{display:none}
+.asw{margin:0;font-size:15px;color:var(--mut)}.asw button{border:0;background:none;color:var(--br);font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;padding:6px 2px}
 .db{padding:26px;display:grid;gap:12px}
 .x{position:absolute;z-index:2;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#14171a;font-size:24px;cursor:pointer}
 .dg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0}
@@ -263,28 +274,73 @@ dialog .ph img{cursor:zoom-in}
 .dact{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 </style>
 <dialog id="dlg"><button class="x" id="dx" aria-label="إغلاق">×</button><div id="dbody"></div></dialog>
+<dialog id="auth" class="adlg"><button class="x" id="ax" aria-label="إغلاق">×</button><div id="abody"></div></dialog>
 <dialog id="zm"><button class="x" id="zx" aria-label="إغلاق">×</button><img id="zimg" alt=""></dialog>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const ar=n=>Math.round(n).toLocaleString('ar-SA');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L='ar';try{L=localStorage.getItem('maskanLang')||(/^ar/.test(navigator.language)?'ar':'ar')}catch(e){}
+if(/[?&]lang=en/.test(location.search))L='en';if(/[?&]lang=ar/.test(location.search))L='ar';
+const tr=(a,e)=>L==='ar'?a:e;
+const ar=n=>Math.round(n).toLocaleString(L==='ar'?'ar-SA':'en-US');
 const U=id=>`img/${id}.jpg`; // صور محلية (مصدرها Unsplash)
 const ico={bed:'<path d="M3 18V8M3 13h18v5M21 18v-3a3 3 0 0 0-3-3h-7v1"/><circle cx="7" cy="11" r="1.6"/>',bath:'<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/>',area:'<path d="M4 4h6M4 4v6M20 20h-6M20 20v-6M4 4l16 16"/>',pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',heart:'<path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/>'};
 const I=(k,s)=>`<svg ${s?`width="${s}" height="${s}"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${ico[k]}</svg>`;
 
+// ===== البيانات (عربي + إنجليزي) =====
 const P=[
-{id:1,img:'1613490493576-7fde63acd811',m:'بيع',t:'فيلا',c:'الخبر',d:'العليا',n:'فيلا دورين بمسبح خاص',p:2350000,r:5,ba:6,a:400,f:['مسبح','ملحق','مجلس رجال','موقف ٣ سيارات'],k:'#c9a46a',nw:1},
-{id:2,img:'1624204386084-dd8c05e32226',m:'بيع',t:'شقة',c:'الدمام',d:'الشاطئ',n:'شقة بإطلالة بحرية',p:890000,r:3,ba:3,a:165,f:['إطلالة بحرية','مصعد','غرفة خادمة'],k:'#8fb0c9'},
-{id:3,img:'1545324418-cc1a3fa10c00',m:'إيجار',t:'شقة',c:'الخبر',d:'الراكة',n:'شقة عائلية جديدة',p:48000,r:3,ba:2,a:140,f:['أول ساكن','مدخل خاص','قريبة من المدارس'],k:'#b7a48a',nw:1},
-{id:4,img:'1600596542815-ffad4c1539a9',m:'بيع',t:'دوبلكس',c:'الظهران',d:'الدوحة',n:'دوبلكس على زاوية',p:1480000,r:4,ba:5,a:300,f:['زاوية','سطح خاص','مطبخ راكب'],k:'#a8b4bf'},
-{id:5,img:'1599809563132-4b678fb6f611',m:'بيع',t:'أرض',c:'الدمام',d:'الفيصلية',n:'أرض سكنية على شارعين',p:720000,r:0,ba:0,a:625,f:['شارعين','صك إلكتروني','قريبة من الخدمات'],k:'#cdb58a'},
-{id:6,img:'1582268611958-ebfd161ef9cf',m:'إيجار',t:'فيلا',c:'الظهران',d:'القصور',n:'فيلا مفروشة بحديقة',p:135000,r:5,ba:5,a:450,f:['مفروشة','حديقة','مسبح','حراسة'],k:'#9fb8a6'},
-{id:7,img:'1580216643062-cf460548a66a',m:'بيع',t:'شقة',c:'الخبر',d:'الحزام الذهبي',n:'شقة تمليك بدور أرضي',p:640000,r:3,ba:2,a:150,f:['حوش خاص','مدخلين'],k:'#b9b2c4'},
-{id:8,img:'1580587771525-78b9dba3b914',m:'إيجار',t:'دوبلكس',c:'الدمام',d:'النور',n:'دوبلكس بثلاث صالات',p:72000,r:4,ba:4,a:280,f:['سطح','غرفة سائق','مكيفات مركبة'],k:'#c7a58f'},
-{id:9,img:'1512917774080-9991f1c4c750',m:'بيع',t:'فيلا',c:'الدمام',d:'الشاطئ الغربي',n:'فيلا مودرن بتشطيب فاخر',p:3100000,r:6,ba:7,a:520,f:['سمارت هوم','مصعد','مسبح','ملحق'],k:'#c9a46a',nw:1},
-{id:10,img:'1479839672679-a46483c0e7c8',m:'إيجار',t:'شقة',c:'الظهران',d:'الجامعة',n:'شقة غرفتين قرب الجامعة',p:32000,r:2,ba:2,a:105,f:['مؤثثة جزئياً','موقف'],k:'#8fb0c9'}];
+{id:1,img:'1613490493576-7fde63acd811',m:'بيع',t:'فيلا',c:'الخبر',d:'العليا',n:'فيلا دورين بمسبح خاص',ne:'Two-storey villa with private pool',p:2350000,r:5,ba:6,a:400,f:['مسبح','ملحق','مجلس رجال','موقف ٣ سيارات'],k:'#c9a46a',nw:1},
+{id:2,img:'1624204386084-dd8c05e32226',m:'بيع',t:'شقة',c:'الدمام',d:'الشاطئ',n:'شقة بإطلالة بحرية',ne:'Sea-view apartment',p:890000,r:3,ba:3,a:165,f:['إطلالة بحرية','مصعد','غرفة خادمة'],k:'#8fb0c9'},
+{id:3,img:'1545324418-cc1a3fa10c00',m:'إيجار',t:'شقة',c:'الخبر',d:'الراكة',n:'شقة عائلية جديدة',ne:'New family apartment',p:48000,r:3,ba:2,a:140,f:['أول ساكن','مدخل خاص','قريبة من المدارس'],k:'#b7a48a',nw:1},
+{id:4,img:'1600596542815-ffad4c1539a9',m:'بيع',t:'دوبلكس',c:'الظهران',d:'الدوحة',n:'دوبلكس على زاوية',ne:'Corner duplex',p:1480000,r:4,ba:5,a:300,f:['زاوية','سطح خاص','مطبخ راكب'],k:'#a8b4bf'},
+{id:5,img:'1599809563132-4b678fb6f611',m:'بيع',t:'أرض',c:'الدمام',d:'الفيصلية',n:'أرض سكنية على شارعين',ne:'Residential plot on two streets',p:720000,r:0,ba:0,a:625,f:['شارعين','صك إلكتروني','قريبة من الخدمات'],k:'#cdb58a'},
+{id:6,img:'1582268611958-ebfd161ef9cf',m:'إيجار',t:'فيلا',c:'الظهران',d:'القصور',n:'فيلا مفروشة بحديقة',ne:'Furnished villa with garden',p:135000,r:5,ba:5,a:450,f:['مفروشة','حديقة','مسبح','حراسة'],k:'#9fb8a6'},
+{id:7,img:'1580216643062-cf460548a66a',m:'بيع',t:'شقة',c:'الخبر',d:'الحزام الذهبي',n:'شقة تمليك بدور أرضي',ne:'Ground-floor apartment',p:640000,r:3,ba:2,a:150,f:['حوش خاص','مدخلين'],k:'#b9b2c4'},
+{id:8,img:'1580587771525-78b9dba3b914',m:'إيجار',t:'دوبلكس',c:'الدمام',d:'النور',n:'دوبلكس بثلاث صالات',ne:'Duplex with three living rooms',p:72000,r:4,ba:4,a:280,f:['سطح','غرفة سائق','مكيفات مركبة'],k:'#c7a58f'},
+{id:9,img:'1512917774080-9991f1c4c750',m:'بيع',t:'فيلا',c:'الدمام',d:'الشاطئ الغربي',n:'فيلا مودرن بتشطيب فاخر',ne:'Modern villa with luxury finishes',p:3100000,r:6,ba:7,a:520,f:['سمارت هوم','مصعد','مسبح','ملحق'],k:'#c9a46a',nw:1},
+{id:10,img:'1479839672679-a46483c0e7c8',m:'إيجار',t:'شقة',c:'الظهران',d:'الجامعة',n:'شقة غرفتين قرب الجامعة',ne:'Two-bedroom apartment near the university',p:32000,r:2,ba:2,a:105,f:['مؤثثة جزئياً','موقف'],k:'#8fb0c9'}];
+const EN={
+'الكل':'All','الخبر':'Khobar','الدمام':'Dammam','الظهران':'Dhahran',
+'فيلا':'Villa','شقة':'Apartment','دوبلكس':'Duplex','أرض':'Land','بيع':'Sale','إيجار':'Rent',
+'العليا':'Al Olaya','الشاطئ':'Al Shati','الراكة':'Al Rakah','الدوحة':'Al Doha','الفيصلية':'Al Faisaliyah','القصور':'Al Qusur','الحزام الذهبي':'Golden Belt','النور':'Al Nur','الشاطئ الغربي':'West Shati','الجامعة':'Al Jamiah',
+'مسبح':'Pool','ملحق':'Annex','مجلس رجال':"Men's majlis",'موقف ٣ سيارات':'3-car parking','إطلالة بحرية':'Sea view','مصعد':'Elevator','غرفة خادمة':"Maid's room",'أول ساكن':'Brand new','مدخل خاص':'Private entrance','قريبة من المدارس':'Near schools','زاوية':'Corner plot','سطح خاص':'Private roof','مطبخ راكب':'Fitted kitchen','شارعين':'Two streets','صك إلكتروني':'Electronic deed','قريبة من الخدمات':'Near services','مفروشة':'Furnished','حديقة':'Garden','حراسة':'Security','حوش خاص':'Private yard','مدخلين':'Two entrances','سطح':'Roof','غرفة سائق':"Driver's room",'مكيفات مركبة':'Central AC','سمارت هوم':'Smart home','مؤثثة جزئياً':'Partly furnished','موقف':'Parking'};
+const w=a=>L==='ar'?a:(EN[a]||a); // ترجمة كلمة من البيانات
+const nm=o=>L==='ar'?o.n:o.ne;
 
+// ===== نصوص الصفحة الثابتة =====
+const T={
+'مسكن':'Maskan','للعقارات':'Real Estate','العقارات':'Properties','المدن':'Cities','التمويل':'Finance','اعرض عقارك':'List your property','المفضلة':'Favorites',
+'بيتك الجاي في الشرقية، خلينا نلاقيه سوا':"Your next home in the Eastern Province — let's find it together",
+'فلل وشقق وأراضي مختارة في الخبر والدمام والظهران، للبيع والإيجار.':'Selected villas, apartments and land in Khobar, Dammam and Dhahran, for sale and rent.',
+'بيع أو إيجار':'Buy or rent','شراء':'Buy','إيجار':'Rent','المدينة':'City','الكل':'All','الخبر':'Khobar','الدمام':'Dammam','الظهران':'Dhahran',
+'نوع العقار':'Property type','فيلا':'Villa','شقة':'Apartment','دوبلكس':'Duplex','أرض':'Land','غرف النوم':'Bedrooms','أي عدد':'Any',
+'٢ وأكثر':'2+','٣ وأكثر':'3+','٤ وأكثر':'4+','٥ وأكثر':'5+','بحث':'Search',
+'عقارات بصكوك إلكترونية':'Properties with electronic deeds','زيارات بمواعيد مرنة':'Viewings at flexible times','متابعة حتى الإفراغ':'Support until title transfer',
+'موقع تجريبي: المكتب والعقارات والأسعار وهمية، والصور من Unsplash للتوضيح فقط.':'Demo site: the agency, listings and prices are fictional; photos are from Unsplash for illustration only.',
+'تصفّح حسب المدينة':'Browse by city','اختار المدينة اللي تناسبك':'Choose the city that suits you','عقارات للبيع':'Properties for sale','ترتيب':'Sort',
+'الأحدث':'Newest','السعر: الأقل':'Price: low to high','السعر: الأعلى':'Price: high to low','المساحة: الأكبر':'Area: largest',
+'حاسبة التمويل العقاري':'Mortgage calculator','اعرف قسطك الشهري قبل ما تقرر':'Know your monthly payment before you decide',
+'حساب تقديري بنسبة ربح ثابتة. العرض النهائي يحدده البنك حسب راتبك والتزاماتك.':'An estimate at a fixed profit rate. The final offer is set by the bank based on your salary and commitments.',
+'سعر العقار':'Property price','الدفعة الأولى':'Down payment','مدة التمويل':'Term','نسبة الربح السنوية':'Annual profit rate',
+'القسط الشهري التقريبي':'Estimated monthly payment','أصل التمويل':'Loan amount','إجمالي الأرباح':'Total profit','إجمالي المدفوع':'Total paid',
+'لأصحاب العقارات':'For property owners','عندك عقار؟ اعرضه معانا':'Have a property? List it with us',
+'ابعت بيانات عقارك وفريقنا يتواصل معاك لتقييمه وتصويره ونشره.':'Send us your property details and our team will contact you to value, photograph and list it.',
+'١':'1','٢':'2','٣':'3','تقييم سعر مجاني':'Free valuation','حسب الحي والمساحة وأسعار الصفقات القريبة.':'Based on the district, size and nearby sale prices.',
+'تصوير وإعلان احترافي':'Professional photos and ads','صور وفيديو للعقار ونشر على المنصات.':'Photos and video of the property, posted on major platforms.',
+'تنسيق الزيارات والتفاوض والإجراءات.':'We arrange viewings, negotiation and paperwork.',
+'الاسم':'Name','الجوال':'Mobile','الغرض':'Purpose','بيع':'Sale','الحي':'District','مثال: العليا':'e.g. Al Olaya','ملاحظات':'Notes',
+'المساحة، عدد الغرف، السعر المتوقع':'Area, rooms, expected price','إرسال الطلب':'Send request','في النسخة التجريبية البيانات لا تُرسل فعلياً.':'In this demo, nothing is actually sent.',
+'مكتب عقاري في المنطقة الشرقية للبيع والإيجار والتسويق العقاري.':'A real estate agency in the Eastern Province for sales, rentals and marketing.',
+'للبيع':'For sale','للإيجار':'For rent','حسب المدينة':'By city','خدمات':'Services','حاسبة التمويل':'Mortgage calculator','تواصل':'Contact',
+'الخبر، المنطقة الشرقية':'Khobar, Eastern Province','الأحد إلى الخميس':'Sunday to Thursday',
+'© ٢٠٢٦ مسكن للعقارات. مكتب وهمي لأغراض التجربة.':'© 2026 Maskan Real Estate. A fictional agency for demo purposes.','الصور من Unsplash':'Photos from Unsplash','إغلاق':'Close'};
+const textNodes=[],attrNodes=[];
+(()=>{const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,#cards,#cityGrid,#tabs,#dbody,#swrap .done,.auth')?NodeFilter.FILTER_REJECT:(T[n.data.trim()]?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP)});let n;while(n=tw.nextNode())textNodes.push([n,n.data]);
+document.querySelectorAll('[aria-label],[placeholder]').forEach(e=>['aria-label','placeholder'].forEach(a=>{const v=e.getAttribute(a);if(v&&T[v])attrNodes.push([e,a,v])}))})();
+
+// ===== رسم الصور =====
 function art(t,k,W=480,H=360){
  let b='';const g=H*.8;
  if(t==='أرض')b=`<rect y="${g}" width="${W}" height="${H}" fill="#d9c7a4"/><path d="M${W*.2} ${g+12}h${W*.6}l${W*.05} ${H*.12}H${W*.15}z" fill="none" stroke="#14171a" stroke-width="2" stroke-dasharray="8 6"/>`;
@@ -292,27 +348,71 @@ function art(t,k,W=480,H=360){
  else{const X=W*.2,w=W*.6,top=H*.36;b=`<rect y="${g}" width="${W}" height="${H}" fill="#d6d1c7"/><rect x="${X}" y="${top}" width="${w*.55}" height="${g-top}" fill="#f5f3ef"/><rect x="${X+w*.5}" y="${H*.5}" width="${w*.5}" height="${g-H*.5}" fill="#ebe7e0"/><rect x="${X+12}" y="${top+16}" width="${w*.4}" height="${H*.14}" fill="#2a3038"/><rect x="${X+w*.58}" y="${H*.58}" width="${w*.34}" height="${H*.16}" fill="#2a3038"/>`}
  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${W}" height="${H}" fill="${k}"/>${b}</svg>`;
 }
-const pic=(id,alt,t,k,w)=>`<div class="ph">${art(t,k)}<img src="${U(id,w)}" alt="${alt}" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"></div>`;
-
-$('heroPh').innerHTML=pic('1512917774080-9991f1c4c750','فيلا حديثة بمسبح','فيلا','#3a4552',1800);
+const pic=(id,alt,t,k)=>`<div class="ph">${art(t,k)}<img src="${U(id)}" alt="${esc(alt)}" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"></div>`;
 const C=[['الخبر','1545324418-cc1a3fa10c00','#7d8c99'],['الدمام','1624204386084-dd8c05e32226','#6f8aa3'],['الظهران','1600596542815-ffad4c1539a9','#8c8f86']];
-$('cityGrid').innerHTML=C.map(([n,img,k])=>`<button class="city" data-c="${n}">${pic(img,n,"شقة",k,900)}<div class="ct"><span><h3>${n}</h3><span>${ar(P.filter(p=>p.c===n).length)} عقارات متاحة</span></span><i>←</i></div></button>`).join('');
+function drawStatic(){
+ $('heroPh').innerHTML=pic('1512917774080-9991f1c4c750',tr('فيلا حديثة بمسبح','Modern villa with pool'),'فيلا','#3a4552');
+ $('cityGrid').innerHTML=C.map(([n,img,k])=>`<button class="city" data-c="${n}">${pic(img,w(n),"شقة",k)}<div class="ct"><span><h3>${w(n)}</h3><span>${ar(P.filter(p=>p.c===n).length)} ${tr('عقارات متاحة','properties')}</span></span><i>${tr('←','→')}</i></div></button>`).join('');
+ const lab={'الكل':['الكل','All'],'فيلا':['فلل','Villas'],'شقة':['شقق','Apartments'],'دوبلكس':['دوبلكس','Duplexes'],'أرض':['أراضي','Land']};
+ $('tabs').innerHTML=types.map(t=>`<button data-t="${t}" aria-pressed="${$('ft').value===t}">${tr(...lab[t])}</button>`).join('');
+}
 
-let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem('maskanFav')||'[]'))}catch(e){}
-const saveFav=()=>{try{localStorage.setItem('maskanFav',JSON.stringify([...favs]))}catch(e){};$('favN').textContent=favs.size?ar(favs.size):''};saveFav();
+// ===== تسجيل الدخول (تجريبي: الحسابات محفوظة في المتصفح بس) =====
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let users=store.get('maskanUsers',{}),me=store.get('maskanMe',null);
+if(me&&!users[me])me=null;
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('maskan:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return'x'+h}}
+let afterLogin=null;
+function needLogin(then){if(me)return then();afterLogin=then;openAuth('in',tr('سجّل دخولك الأول عشان تكمّل.','Please sign in to continue.'))}
+function openAuth(mode,msg){
+ const up=mode==='up';
+ $('abody').innerHTML=`<div class="auth"><h3>${up?tr('إنشاء حساب','Create account'):tr('تسجيل الدخول','Sign in')}</h3>${msg?`<p class="amsg">${msg}</p>`:''}
+ <form id="aform" novalidate>${up?`<label>${tr('الاسم','Name')}<input id="an" autocomplete="name" required></label>`:''}
+ <label>${tr('البريد الإلكتروني','Email')}<input id="ae" type="email" autocomplete="email" dir="ltr" required></label>
+ <label>${tr('كلمة المرور','Password')}<input id="ap" type="password" autocomplete="${up?'new-password':'current-password'}" dir="ltr" minlength="6" required></label>
+ <p class="aerr" id="aerr" role="alert"></p>
+ <button class="btn" type="submit">${up?tr('إنشاء الحساب','Create account'):tr('دخول','Sign in')}</button></form>
+ <p class="asw">${up?tr('عندك حساب؟','Have an account?'):tr('معندكش حساب؟','No account yet?')} <button type="button" id="asw">${up?tr('سجّل دخول','Sign in'):tr('اعمل حساب جديد','Create one')}</button></p>
+ <p class="note" style="margin:0">${tr('تجربة: الحساب بيتحفظ على الجهاز ده بس، مش على سيرفر.','Demo: the account is saved on this device only, not on a server.')}</p></div>`;
+ $('asw').onclick=()=>openAuth(up?'in':'up');
+ $('aform').onsubmit=async e=>{e.preventDefault();const em=$('ae').value.trim().toLowerCase(),pw=$('ap').value,err=m=>$('aerr').textContent=m;
+  if(!/^\S+@\S+\.\S+$/.test(em))return err(tr('اكتب بريد إلكتروني صحيح.','Enter a valid email.'));
+  if(pw.length<6)return err(tr('كلمة المرور لازم تبقى ٦ حروف أو أكتر.','Password must be at least 6 characters.'));
+  const h=await hash(pw);
+  if(up){const n=$('an').value.trim();if(!n)return err(tr('اكتب اسمك.','Enter your name.'));if(users[em])return err(tr('البريد ده عليه حساب بالفعل. سجّل دخول.','This email already has an account. Sign in instead.'));users[em]={n,h,favs:[]};store.set('maskanUsers',users)}
+  else if(!users[em]||users[em].h!==h)return err(tr('البريد أو كلمة المرور غلط.','Wrong email or password.'));
+  me=em;store.set('maskanMe',me);$('auth').close();onUser();const f=afterLogin;afterLogin=null;if(f)f()};
+ if(!$('auth').open)$('auth').showModal();(up?$('an'):$('ae')).focus();
+}
+function onUser(){
+ favs=new Set(me?users[me].favs:[]);
+ $('ubtn').innerHTML=me?`<span class="av">${esc(users[me].n.trim()[0]||'?')}</span><span class="un">${esc(users[me].n)}</span>`:`<span>${tr('دخول','Sign in')}</span>`;
+ $('ubtn').setAttribute('aria-label',me?tr('حسابي','My account'):tr('تسجيل الدخول','Sign in'));
+ saveFav(false);draw();
+ if(me&&$('sn')&&!$('sn').value)$('sn').value=users[me].n;
+}
+$('ubtn').onclick=()=>{if(!me)return openAuth('in');$('umenu').hidden=!$('umenu').hidden;$('umenu').innerHTML=`<div class="um1">${esc(users[me].n)}<small dir="ltr">${esc(me)}</small></div><button type="button" id="ufav">${tr('المفضلة','Favorites')}</button><button type="button" id="uout">${tr('تسجيل الخروج','Sign out')}</button>`;
+ $('ufav').onclick=()=>{$('umenu').hidden=true;$('favBtn').click()};$('uout').onclick=()=>{me=null;store.set('maskanMe',null);$('umenu').hidden=true;onlyFav=false;onUser()}};
+document.addEventListener('click',e=>{if(!e.target.closest('#ubtn,#umenu'))$('umenu').hidden=true});
+$('ax').onclick=()=>{afterLogin=null;$('auth').close()};
+$('auth').addEventListener('click',e=>{if(e.target===$('auth')){afterLogin=null;$('auth').close()}});
+
+// ===== القائمة والفلاتر =====
+let favs=new Set();
+const saveFav=(write=true)=>{if(write&&me){users[me].favs=[...favs];store.set('maskanUsers',users)}$('favN').textContent=favs.size?ar(favs.size):''};
 let mode='بيع',onlyFav=false;
-const price=o=>`${ar(o.p)} <small>ريال${o.m==='إيجار'?' / سنوياً':''}</small>`;
-const specs=o=>`${o.r?`<span>${I('bed')}${ar(o.r)} غرف</span><span>${I('bath')}${ar(o.ba)} دورات مياه</span>`:''}<span>${I('area')}${ar(o.a)} م²</span>`;
+const price=o=>`${ar(o.p)} <small>${tr('ريال','SAR')}${o.m==='إيجار'?tr(' / سنوياً',' / year'):''}</small>`;
+const specs=o=>`${o.r?`<span>${I('bed')}${ar(o.r)} ${tr('غرف','beds')}</span><span>${I('bath')}${ar(o.ba)} ${tr('دورات مياه','baths')}</span>`:''}<span>${I('area')}${ar(o.a)} ${tr('م²','m²')}</span>`;
+const loc=o=>L==='ar'?`${o.c}، حي ${o.d}`:`${w(o.d)}, ${w(o.c)}`;
 const types=['الكل','فيلا','شقة','دوبلكس','أرض'];
-$('tabs').innerHTML=types.map(t=>`<button data-t="${t}" aria-pressed="${t==='الكل'}">${t==='الكل'?'الكل':t==='فيلا'?'فلل':t==='شقة'?'شقق':t==='أرض'?'أراضي':t}</button>`).join('');
 function setType(t){$('ft').value=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
 function draw(){
  const c=$('fc').value,t=$('ft').value,r=+$('fr').value,so=$('sort').value;
- let L=P.filter(o=>onlyFav?favs.has(o.id):o.m===mode&&(c==='الكل'||o.c===c)&&(t==='الكل'||o.t===t)&&(o.t==='أرض'?r===0:o.r>=r));
- L.sort((a,b)=>so==='lo'?a.p-b.p:so==='hi'?b.p-a.p:so==='a'?b.a-a.a:b.id-a.id);
- $('ttl').textContent=onlyFav?'المفضلة':(mode==='بيع'?'عقارات للبيع':'عقارات للإيجار')+(c!=='الكل'?' في '+c:'');
- $('cnt').textContent=`${ar(L.length)} عقار`;
- $('cards').innerHTML=L.length?L.map(o=>`<article class="cd" data-id="${o.id}" tabindex="0"><div class="im">${pic(o.img,o.n,o.t,o.k,800)}<div class="bdg"><span>${o.m==='بيع'?'للبيع':'للإيجار'}</span>${o.nw?'<span class="n">جديد</span>':''}</div><button class="hrt" data-f="${o.id}" aria-label="أضف للمفضلة" aria-pressed="${favs.has(o.id)}">${I('heart',20)}</button></div><div class="cb"><span class="pr">${price(o)}</span><h3>${o.n}</h3><span class="loc">${I('pin',16)}${o.c}، حي ${o.d}</span><div class="sp">${specs(o)}</div></div></article>`).join(''):`<div class="none">${onlyFav?'لسه مضفتش عقارات للمفضلة. اضغط على القلب في أي عقار.':'مفيش عقارات بالمواصفات دي. جرّب تغيّر الفلاتر.'}</div>`;
+ let R=P.filter(o=>onlyFav?favs.has(o.id):o.m===mode&&(c==='الكل'||o.c===c)&&(t==='الكل'||o.t===t)&&(o.t==='أرض'?r===0:o.r>=r));
+ R.sort((a,b)=>so==='lo'?a.p-b.p:so==='hi'?b.p-a.p:so==='a'?b.a-a.a:b.id-a.id);
+ $('ttl').textContent=onlyFav?tr('المفضلة','Favorites'):(mode==='بيع'?tr('عقارات للبيع','Properties for sale'):tr('عقارات للإيجار','Properties for rent'))+(c!=='الكل'?tr(' في ',' in ')+w(c):'');
+ $('cnt').textContent=L==='ar'?`${ar(R.length)} عقار`:`${R.length} ${R.length===1?'property':'properties'}`;
+ $('cards').innerHTML=R.length?R.map(o=>`<article class="cd" data-id="${o.id}" tabindex="0"><div class="im">${pic(o.img,nm(o),o.t,o.k)}<div class="bdg"><span>${o.m==='بيع'?tr('للبيع','For sale'):tr('للإيجار','For rent')}</span>${o.nw?`<span class="n">${tr('جديد','New')}</span>`:''}</div><button class="hrt" data-f="${o.id}" aria-label="${tr('أضف للمفضلة','Add to favorites')}" aria-pressed="${favs.has(o.id)}">${I('heart',20)}</button></div><div class="cb"><span class="pr">${price(o)}</span><h3>${nm(o)}</h3><span class="loc">${I('pin',16)}${loc(o)}</span><div class="sp">${specs(o)}</div></div></article>`).join(''):`<div class="none">${onlyFav?tr('لسه مضفتش عقارات للمفضلة. اضغط على القلب في أي عقار.','No favorites yet. Tap the heart on any property.'):tr('مفيش عقارات بالمواصفات دي. جرّب تغيّر الفلاتر.','No properties match. Try changing the filters.')}</div>`;
 }
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;onlyFav=false;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 ['fc','fr','sort'].forEach(i=>$(i).addEventListener('change',()=>{onlyFav=false;draw()}));
@@ -320,34 +420,48 @@ $('ft').addEventListener('change',()=>{setType($('ft').value);onlyFav=false;draw
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setType(b.dataset.t);onlyFav=false;draw()});
 $('find').addEventListener('submit',e=>{e.preventDefault();onlyFav=false;draw();$('list').scrollIntoView()});
 $('cityGrid').addEventListener('click',e=>{const b=e.target.closest('.city');if(!b)return;$('fc').value=b.dataset.c;onlyFav=false;draw();$('list').scrollIntoView()});
-$('favBtn').addEventListener('click',()=>{onlyFav=true;draw();$('list').scrollIntoView()});
+$('favBtn').addEventListener('click',()=>needLogin(()=>{onlyFav=true;draw();$('list').scrollIntoView()}));
 function openP(o){
- $('dbody').innerHTML=`${pic(o.img,o.n,o.t,o.k,1400)}<div class="db"><span class="kick" style="margin:0">${o.t} ${o.m==='بيع'?'للبيع':'للإيجار'}</span><h3 style="font-size:26px;margin:0">${o.n}</h3><span class="loc">${I('pin',16)}${o.c}، حي ${o.d}</span><span class="pr" style="font-size:28px">${price(o)}</span><div class="dg"><div><b>${ar(o.a)}</b><span>م²</span></div><div><b>${o.r?ar(o.r):'—'}</b><span>غرف</span></div><div><b>${o.ba?ar(o.ba):'—'}</b><span>دورات مياه</span></div><div><b>${o.m==='بيع'?ar(o.p/o.a):ar(o.p/12)}</b><span>${o.m==='بيع'?'ريال / م²':'ريال / شهر'}</span></div></div><div class="feat">${o.f.map(f=>`<span>${f}</span>`).join('')}</div><div class="dact"><a class="btn br" href="#sell" id="tosell">اطلب زيارة</a>${o.m==='بيع'&&o.t!=='أرض'?`<button class="btn ln" id="tocalc">احسب القسط</button>`:''}</div></div>`;
- $('dbody').firstElementChild.insertAdjacentHTML('beforeend',`<button class="zbtn" id="zopen" aria-label="عرض الصورة كاملة">⤢ عرض الصورة كاملة</button>`);
- const zo=()=>{$('zimg').src=U(o.img);$('zimg').alt=o.n;$('zm').showModal()};
+ $('dbody').innerHTML=`${pic(o.img,nm(o),o.t,o.k)}<div class="db"><span class="kick" style="margin:0">${w(o.t)} ${o.m==='بيع'?tr('للبيع','for sale'):tr('للإيجار','for rent')}</span><h3 style="font-size:26px;margin:0">${nm(o)}</h3><span class="loc">${I('pin',16)}${loc(o)}</span><span class="pr" style="font-size:28px">${price(o)}</span><div class="dg"><div><b>${ar(o.a)}</b><span>${tr('م²','m²')}</span></div><div><b>${o.r?ar(o.r):'—'}</b><span>${tr('غرف','Bedrooms')}</span></div><div><b>${o.ba?ar(o.ba):'—'}</b><span>${tr('دورات مياه','Bathrooms')}</span></div><div><b>${o.m==='بيع'?ar(o.p/o.a):ar(o.p/12)}</b><span>${o.m==='بيع'?tr('ريال / م²','SAR / m²'):tr('ريال / شهر','SAR / month')}</span></div></div><div class="feat">${o.f.map(f=>`<span>${w(f)}</span>`).join('')}</div><div class="dact"><a class="btn br" href="#sell" id="tosell">${tr('اطلب زيارة','Request a viewing')}</a>${o.m==='بيع'&&o.t!=='أرض'?`<button class="btn ln" id="tocalc">${tr('احسب القسط','Calculate payment')}</button>`:''}</div></div>`;
+ $('dbody').firstElementChild.insertAdjacentHTML('beforeend',`<button class="zbtn" id="zopen" aria-label="${tr('عرض الصورة كاملة','View full photo')}">⤢ ${tr('عرض الصورة كاملة','View full photo')}</button>`);
+ const zo=()=>{$('zimg').src=U(o.img);$('zimg').alt=nm(o);$('zm').showModal()};
  $('zopen').onclick=zo;const di=$('dbody').querySelector('.ph img');if(di)di.onclick=zo;
  $('dlg').showModal();
  const tc=$('tocalc');if(tc)tc.onclick=()=>{$('cp').value=Math.min(5000000,o.p);calc();$('dlg').close();$('calc').scrollIntoView()};
- $('tosell').onclick=()=>$('dlg').close();
+ $('tosell').onclick=e=>{e.preventDefault();$('dlg').close();needLogin(()=>{$('sx').value=tr('طلب زيارة: ','Viewing request: ')+nm(o)+' (#'+o.id+')';$('sell').scrollIntoView()})};
 }
-$('cards').addEventListener('click',e=>{const h=e.target.closest('.hrt');if(h){e.stopPropagation();const id=+h.dataset.f;favs.has(id)?favs.delete(id):favs.add(id);saveFav();h.setAttribute('aria-pressed',favs.has(id));if(onlyFav)draw();return}const c=e.target.closest('.cd');if(c)openP(P.find(p=>p.id==c.dataset.id))});
+$('cards').addEventListener('click',e=>{const h=e.target.closest('.hrt');if(h){e.stopPropagation();const id=+h.dataset.f;needLogin(()=>{favs.has(id)?favs.delete(id):favs.add(id);saveFav();const b=document.querySelector(`.hrt[data-f="${id}"]`);if(b)b.setAttribute('aria-pressed',favs.has(id));if(onlyFav)draw()});return}const c=e.target.closest('.cd');if(c)openP(P.find(p=>p.id==c.dataset.id))});
 $('cards').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('cd'))openP(P.find(p=>p.id==e.target.dataset.id))});
 $('dx').onclick=()=>$('dlg').close();
 $('zx').onclick=()=>$('zm').close();
 $('zm').addEventListener('click',e=>{if(e.target!==$('zx'))$('zm').close()});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
-draw();
 
+// ===== الحاسبة =====
 function calc(){
- const p=+$('cp').value,d=+$('cd').value,y=+$('cy').value,r=+$('cr').value;
- const L=p*(1-d/100),n=y*12,i=r/100/12,m=i?L*i/(1-(1+i)**-n):L/n,T=m*n,In=T-L;
- $('vp').textContent=ar(p)+' ريال';$('vd').textContent=ar(d)+'٪';$('vy').textContent=ar(y)+' سنة';$('vr').textContent=r.toLocaleString('ar-SA',{minimumFractionDigits:1})+'٪';
- $('mon').innerHTML=ar(m)+' <small>ريال / شهر</small>';$('lp').textContent=ar(L)+' ريال';$('li').textContent=ar(In)+' ريال';$('tot').textContent=ar(T)+' ريال';
- $('sp1').style.width=(L/T*100)+'%';$('sp2').style.width=(In/T*100)+'%';
+ const p=+$('cp').value,d=+$('cd').value,y=+$('cy').value,r=+$('cr').value,S=tr(' ريال',' SAR');
+ const Lo=p*(1-d/100),n=y*12,i=r/100/12,m=i?Lo*i/(1-(1+i)**-n):Lo/n,To=m*n,In=To-Lo;
+ $('vp').textContent=ar(p)+S;$('vd').textContent=ar(d)+tr('٪','%');$('vy').textContent=ar(y)+tr(' سنة',' years');$('vr').textContent=r.toLocaleString(L==='ar'?'ar-SA':'en-US',{minimumFractionDigits:1})+tr('٪','%');
+ $('mon').innerHTML=ar(m)+` <small>${tr('ريال / شهر','SAR / month')}</small>`;$('lp').textContent=ar(Lo)+S;$('li').textContent=ar(In)+S;$('tot').textContent=ar(To)+S;
+ $('sp1').style.width=(Lo/To*100)+'%';$('sp2').style.width=(In/To*100)+'%';
 }
-['cp','cd','cy','cr'].forEach(i=>$(i).addEventListener('input',calc));calc();
+['cp','cd','cy','cr'].forEach(i=>$(i).addEventListener('input',calc));
 
-$('sform').addEventListener('submit',e=>{e.preventDefault();const d=document.createElement('div');d.className='done';d.innerHTML='<h3></h3><p style="color:#aab1ba;margin:0">(تجربة) في الموقع الحقيقي هتوصل البيانات للمكتب ويتواصلوا معاك خلال يوم عمل.</p>';d.querySelector('h3').textContent='شكراً يا '+$('sn').value+'، وصلنا طلبك';$('swrap').replaceChildren(d)});
+$('sform').addEventListener('submit',e=>{e.preventDefault();needLogin(()=>{const d=document.createElement('div');d.className='done';d.innerHTML=`<h3></h3><p style="color:#aab1ba;margin:0">${tr('(تجربة) في الموقع الحقيقي هتوصل البيانات للمكتب ويتواصلوا معاك خلال يوم عمل.','(Demo) On a real site, your details would reach the office and they would contact you within one working day.')}</p>`;d.querySelector('h3').textContent=tr('شكراً يا ','Thank you, ')+$('sn').value+tr('، وصلنا طلبك',' — we received your request');$('swrap').replaceChildren(d)})});
+
+// ===== تبديل اللغة =====
+function setLang(l){
+ L=l;try{localStorage.setItem('maskanLang',l)}catch(e){}
+ const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+ document.title=tr('مسكن للعقارات','Maskan Real Estate');
+ textNodes.forEach(([n,a])=>{n.data=L==='ar'?a:a.replace(a.trim(),T[a.trim()])});
+ attrNodes.forEach(([e,k,a])=>e.setAttribute(k,L==='ar'?a:T[a]));
+ $('lng').textContent=tr('EN','عربي');$('lng').setAttribute('aria-label',tr('Switch to English','التبديل للعربية'));$('lng').lang=tr('en','ar');
+ if($('dlg').open)$('dlg').close();if($('auth').open)$('auth').close();
+ drawStatic();onUser();calc();
+}
+$('lng').onclick=()=>setLang(L==='ar'?'en':'ar');
+setLang(L);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
