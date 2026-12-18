@@ -112,8 +112,9 @@ class _AuthScreenState extends State<AuthScreen> {
             const SizedBox(height: 18),
             FilledButton(onPressed: submit, child: Text(signUp ? s.tr('signUpBtn') : s.tr('signInBtn'))),
             const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(signUp ? s.tr('haveAccount') : s.tr('noAccount'), style: const TextStyle(color: muted)),
                 TextButton(
@@ -330,7 +331,7 @@ class PropertyCard extends StatelessWidget {
           child: AspectRatio(
             aspectRatio: 4 / 3,
             child: Stack(fit: StackFit.expand, children: [
-              Hero(tag: 'img${p.id}', child: Image.asset(p.asset, fit: BoxFit.cover)),
+              Image.asset(p.asset, fit: BoxFit.cover),
               PositionedDirectional(
                 top: 12,
                 start: 12,
@@ -423,7 +424,7 @@ class DetailScreen extends StatelessWidget {
             child: AspectRatio(
               aspectRatio: 3 / 2,
               child: Stack(fit: StackFit.expand, children: [
-                Hero(tag: 'img${p.id}', child: Image.asset(p.asset, fit: BoxFit.cover)),
+                Image.asset(p.asset, fit: BoxFit.cover),
                 PositionedDirectional(
                   bottom: 12,
                   end: 12,
