@@ -341,6 +341,20 @@ class PropertyCard extends StatelessWidget {
                 ]),
               ),
               PositionedDirectional(top: 6, end: 6, child: FavButton(id: p.id, fav: fav)),
+              if (p.photos.length > 1)
+                PositionedDirectional(
+                  bottom: 10,
+                  end: 10,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                    decoration: BoxDecoration(color: const Color(0xA60A0C0F), borderRadius: BorderRadius.circular(99)),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      const Icon(Icons.photo_camera_outlined, size: 14, color: Colors.white),
+                      const SizedBox(width: 4),
+                      Text(s.fmt(p.photos.length), style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
+                    ]),
+                  ),
+                ),
             ]),
           ),
         ),
@@ -419,25 +433,7 @@ class DetailScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 28),
         children: [
-          GestureDetector(
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => FullPhoto(p: p))),
-            child: AspectRatio(
-              aspectRatio: 3 / 2,
-              child: Stack(fit: StackFit.expand, children: [
-                Image.asset(p.asset, fit: BoxFit.cover),
-                PositionedDirectional(
-                  bottom: 12,
-                  end: 12,
-                  child: FilledButton.tonalIcon(
-                    style: FilledButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: .95), foregroundColor: ink, minimumSize: const Size(44, 44)),
-                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => FullPhoto(p: p))),
-                    icon: const Icon(Icons.open_in_full, size: 18),
-                    label: Text(s.tr('viewFull')),
-                  ),
-                ),
-              ]),
-            ),
-          ),
+          PhotoGallery(p: p),
           Padding(
             padding: const EdgeInsets.all(20),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -504,18 +500,137 @@ class DetailScreen extends StatelessWidget {
   }
 }
 
-class FullPhoto extends StatelessWidget {
-  const FullPhoto({super.key, required this.p});
+/// معرض صور العقار: بيتقلّب يمين وشمال، والضغط بيفتح الصورة بملء الشاشة
+class PhotoGallery extends StatefulWidget {
+  const PhotoGallery({super.key, required this.p});
   final Property p;
   @override
-  Widget build(BuildContext context) => Scaffold(
-        backgroundColor: Colors.black,
-        appBar: AppBar(backgroundColor: Colors.black, foregroundColor: Colors.white),
-        body: GestureDetector(
-          onTap: () => Navigator.pop(context),
-          child: Center(child: InteractiveViewer(maxScale: 5, child: Image.asset(p.asset, fit: BoxFit.contain))),
+  State<PhotoGallery> createState() => _PhotoGalleryState();
+}
+
+class _PhotoGalleryState extends State<PhotoGallery> {
+  final ctrl = PageController();
+  int i = 0;
+
+  @override
+  void dispose() {
+    ctrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> openFull() async {
+    final back = await Navigator.of(context).push<int>(MaterialPageRoute(builder: (_) => FullPhoto(p: widget.p, initial: i)));
+    if (back != null && back != i && ctrl.hasClients) ctrl.jumpToPage(back);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final photos = widget.p.photos;
+    return AspectRatio(
+      aspectRatio: 3 / 2,
+      child: Stack(fit: StackFit.expand, children: [
+        PageView.builder(
+          controller: ctrl,
+          itemCount: photos.length,
+          onPageChanged: (v) => setState(() => i = v),
+          itemBuilder: (_, k) => GestureDetector(onTap: openFull, child: Image.asset(photos[k], fit: BoxFit.cover)),
         ),
+        if (photos.length > 1) ...[
+          PositionedDirectional(top: 12, start: 12, child: _Counter(text: '${s.fmt(i + 1)} / ${s.fmt(photos.length)}')),
+          Positioned(left: 0, right: 0, bottom: 14, child: IgnorePointer(child: _Dots(n: photos.length, i: i))),
+        ],
+        PositionedDirectional(
+          bottom: 8,
+          end: 8,
+          child: IconButton.filledTonal(
+            tooltip: s.tr('viewFull'),
+            style: IconButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: .95), foregroundColor: ink),
+            onPressed: openFull,
+            icon: const Icon(Icons.open_in_full, size: 20),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+class _Counter extends StatelessWidget {
+  const _Counter({required this.text});
+  final String text;
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(color: const Color(0xA60A0C0F), borderRadius: BorderRadius.circular(99)),
+        child: Text(text, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
       );
+}
+
+class _Dots extends StatelessWidget {
+  const _Dots({required this.n, required this.i});
+  final int n, i;
+  @override
+  Widget build(BuildContext context) => Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (var k = 0; k < n; k++)
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              margin: const EdgeInsets.symmetric(horizontal: 3),
+              width: k == i ? 18 : 7,
+              height: 7,
+              decoration: BoxDecoration(color: k == i ? Colors.white : Colors.white54, borderRadius: BorderRadius.circular(4)),
+            ),
+        ],
+      );
+}
+
+class FullPhoto extends StatefulWidget {
+  const FullPhoto({super.key, required this.p, this.initial = 0});
+  final Property p;
+  final int initial;
+  @override
+  State<FullPhoto> createState() => _FullPhotoState();
+}
+
+class _FullPhotoState extends State<FullPhoto> {
+  late final ctrl = PageController(initialPage: widget.initial);
+  late int i = widget.initial;
+
+  @override
+  void dispose() {
+    ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final photos = widget.p.photos;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) Navigator.of(context).pop(i);
+      },
+      child: Scaffold(
+        backgroundColor: Colors.black,
+        appBar: AppBar(
+          backgroundColor: Colors.black,
+          foregroundColor: Colors.white,
+          title: photos.length > 1 ? Text('${s.fmt(i + 1)} / ${s.fmt(photos.length)}') : null,
+        ),
+        body: Stack(children: [
+          PageView.builder(
+            controller: ctrl,
+            itemCount: photos.length,
+            onPageChanged: (v) => setState(() => i = v),
+            itemBuilder: (_, k) => InteractiveViewer(maxScale: 5, child: Center(child: Image.asset(photos[k], fit: BoxFit.contain))),
+          ),
+          if (photos.length > 1) Positioned(left: 0, right: 0, bottom: 28, child: IgnorePointer(child: _Dots(n: photos.length, i: i))),
+        ]),
+      ),
+    );
+  }
 }
 
 // ====================== المفضلة ======================

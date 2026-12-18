@@ -258,7 +258,21 @@ dialog .ph svg{aspect-ratio:3/2}
 dialog .ph img{cursor:zoom-in}
 .zbtn{position:absolute;z-index:2;bottom:14px;inset-inline-end:14px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.95);color:#14171a;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
 #zm{max-width:100vw;max-height:100vh;width:100vw;height:100vh;border-radius:0;background:#0a0c0f;padding:0}
-#zm img{width:100%;height:100%;object-fit:contain;display:block}
+.gal{position:relative;background:#1c2430}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:3/2;overscroll-behavior-x:contain}
+.gtrack::-webkit-scrollbar{display:none}
+.gs{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.gs img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.gnav{position:absolute;top:50%;translate:0 -50%;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#14171a;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.gnav:disabled{opacity:0;pointer-events:none}.gp{left:12px}.gn{right:12px}
+.gcnt{position:absolute;z-index:2;top:14px;left:14px;background:rgba(10,12,15,.65);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.gdots{position:absolute;z-index:2;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.gdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}.gdots i.on{background:#fff;width:18px;border-radius:4px}
+@media(hover:none){.gal .gnav{display:none}}
+html[dir=rtl] .gcnt{left:auto;right:14px}
+@media(max-width:600px){.zbtn span{display:none}.zbtn{padding:0 14px;font-size:18px}}
+#zm .gal{height:100%;background:#0a0c0f}#zm .gtrack{height:100%;aspect-ratio:auto}#zm .gs img{object-fit:contain;cursor:default}#zm .gdots{bottom:22px}
+.nph{position:absolute;bottom:12px;inset-inline-end:12px;background:rgba(10,12,15,.65);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;display:flex;align-items:center;gap:5px}
 #zm .x{top:16px;inset-inline-end:16px}
 .adlg{max-width:min(440px,94vw)}.auth{padding:34px 28px 26px;display:grid;gap:14px}.auth h3{font:700 24px Alexandria,sans-serif;margin:0}
 .auth form{display:grid;gap:14px}.auth label{display:grid;gap:6px;font-weight:500;font-size:15px}.amsg{margin:0;color:var(--br);font-weight:600}
@@ -275,7 +289,7 @@ dialog .ph img{cursor:zoom-in}
 </style>
 <dialog id="dlg"><button class="x" id="dx" aria-label="إغلاق">×</button><div id="dbody"></div></dialog>
 <dialog id="auth" class="adlg"><button class="x" id="ax" aria-label="إغلاق">×</button><div id="abody"></div></dialog>
-<dialog id="zm"><button class="x" id="zx" aria-label="إغلاق">×</button><img id="zimg" alt=""></dialog>
+<dialog id="zm"><button class="x" id="zx" aria-label="إغلاق">×</button><div id="zbody" style="height:100%"></div></dialog>
 
 <script>
 {
@@ -291,16 +305,16 @@ const I=(k,s)=>`<svg ${s?`width="${s}" height="${s}"`:''} viewBox="0 0 24 24" fi
 
 // ===== البيانات (عربي + إنجليزي) =====
 const P=[
-{id:1,img:'1613490493576-7fde63acd811',m:'بيع',t:'فيلا',c:'الخبر',d:'العليا',n:'فيلا دورين بمسبح خاص',ne:'Two-storey villa with private pool',p:2350000,r:5,ba:6,a:400,f:['مسبح','ملحق','مجلس رجال','موقف ٣ سيارات'],k:'#c9a46a',nw:1},
-{id:2,img:'1624204386084-dd8c05e32226',m:'بيع',t:'شقة',c:'الدمام',d:'الشاطئ',n:'شقة بإطلالة بحرية',ne:'Sea-view apartment',p:890000,r:3,ba:3,a:165,f:['إطلالة بحرية','مصعد','غرفة خادمة'],k:'#8fb0c9'},
-{id:3,img:'1545324418-cc1a3fa10c00',m:'إيجار',t:'شقة',c:'الخبر',d:'الراكة',n:'شقة عائلية جديدة',ne:'New family apartment',p:48000,r:3,ba:2,a:140,f:['أول ساكن','مدخل خاص','قريبة من المدارس'],k:'#b7a48a',nw:1},
-{id:4,img:'1600596542815-ffad4c1539a9',m:'بيع',t:'دوبلكس',c:'الظهران',d:'الدوحة',n:'دوبلكس على زاوية',ne:'Corner duplex',p:1480000,r:4,ba:5,a:300,f:['زاوية','سطح خاص','مطبخ راكب'],k:'#a8b4bf'},
+{id:1,img:'1613490493576-7fde63acd811',g:['1583847268964-b28dc8f51f92','1600489000022-c2086d79f9d4','1616594039964-ae9021a400a0','1584622650111-993a426fbf0a'],m:'بيع',t:'فيلا',c:'الخبر',d:'العليا',n:'فيلا دورين بمسبح خاص',ne:'Two-storey villa with private pool',p:2350000,r:5,ba:6,a:400,f:['مسبح','ملحق','مجلس رجال','موقف ٣ سيارات'],k:'#c9a46a',nw:1},
+{id:2,img:'1624204386084-dd8c05e32226',g:['1758565811178-6341e9999f48','1556911220-bff31c812dba','1560185893-a55cbc8c57e8','1631889993959-41b4e9c6e3c5'],m:'بيع',t:'شقة',c:'الدمام',d:'الشاطئ',n:'شقة بإطلالة بحرية',ne:'Sea-view apartment',p:890000,r:3,ba:3,a:165,f:['إطلالة بحرية','مصعد','غرفة خادمة'],k:'#8fb0c9'},
+{id:3,img:'1545324418-cc1a3fa10c00',g:['1631679706909-1844bbd07221','1617228069096-4638a7ffc906','1562438668-bcf0ca6578f0','1629079447777-1e605162dc8d'],m:'إيجار',t:'شقة',c:'الخبر',d:'الراكة',n:'شقة عائلية جديدة',ne:'New family apartment',p:48000,r:3,ba:2,a:140,f:['أول ساكن','مدخل خاص','قريبة من المدارس'],k:'#b7a48a',nw:1},
+{id:4,img:'1600596542815-ffad4c1539a9',g:['1598928506311-c55ded91a20c','1484154218962-a197022b5858','1696762932825-2737db830bbe','1661107259637-4e1c55462428'],m:'بيع',t:'دوبلكس',c:'الظهران',d:'الدوحة',n:'دوبلكس على زاوية',ne:'Corner duplex',p:1480000,r:4,ba:5,a:300,f:['زاوية','سطح خاص','مطبخ راكب'],k:'#a8b4bf'},
 {id:5,img:'1599809563132-4b678fb6f611',m:'بيع',t:'أرض',c:'الدمام',d:'الفيصلية',n:'أرض سكنية على شارعين',ne:'Residential plot on two streets',p:720000,r:0,ba:0,a:625,f:['شارعين','صك إلكتروني','قريبة من الخدمات'],k:'#cdb58a'},
-{id:6,img:'1582268611958-ebfd161ef9cf',m:'إيجار',t:'فيلا',c:'الظهران',d:'القصور',n:'فيلا مفروشة بحديقة',ne:'Furnished villa with garden',p:135000,r:5,ba:5,a:450,f:['مفروشة','حديقة','مسبح','حراسة'],k:'#9fb8a6'},
-{id:7,img:'1580216643062-cf460548a66a',m:'بيع',t:'شقة',c:'الخبر',d:'الحزام الذهبي',n:'شقة تمليك بدور أرضي',ne:'Ground-floor apartment',p:640000,r:3,ba:2,a:150,f:['حوش خاص','مدخلين'],k:'#b9b2c4'},
-{id:8,img:'1580587771525-78b9dba3b914',m:'إيجار',t:'دوبلكس',c:'الدمام',d:'النور',n:'دوبلكس بثلاث صالات',ne:'Duplex with three living rooms',p:72000,r:4,ba:4,a:280,f:['سطح','غرفة سائق','مكيفات مركبة'],k:'#c7a58f'},
-{id:9,img:'1512917774080-9991f1c4c750',m:'بيع',t:'فيلا',c:'الدمام',d:'الشاطئ الغربي',n:'فيلا مودرن بتشطيب فاخر',ne:'Modern villa with luxury finishes',p:3100000,r:6,ba:7,a:520,f:['سمارت هوم','مصعد','مسبح','ملحق'],k:'#c9a46a',nw:1},
-{id:10,img:'1479839672679-a46483c0e7c8',m:'إيجار',t:'شقة',c:'الظهران',d:'الجامعة',n:'شقة غرفتين قرب الجامعة',ne:'Two-bedroom apartment near the university',p:32000,r:2,ba:2,a:105,f:['مؤثثة جزئياً','موقف'],k:'#8fb0c9'}];
+{id:6,img:'1582268611958-ebfd161ef9cf',g:['1605774337664-7a846e9cdf17','1622372738946-62e02505feb3','1633505650701-6104c4fc72c2','1733426107854-ee00a25d72a7'],m:'إيجار',t:'فيلا',c:'الظهران',d:'القصور',n:'فيلا مفروشة بحديقة',ne:'Furnished villa with garden',p:135000,r:5,ba:5,a:450,f:['مفروشة','حديقة','مسبح','حراسة'],k:'#9fb8a6'},
+{id:7,img:'1580216643062-cf460548a66a',g:['1773578978637-c9771e7a9913','1632583824020-937ae9564495','1638840992956-142399e7e2df','1507652313519-d4e9174996dd'],m:'بيع',t:'شقة',c:'الخبر',d:'الحزام الذهبي',n:'شقة تمليك بدور أرضي',ne:'Ground-floor apartment',p:640000,r:3,ba:2,a:150,f:['حوش خاص','مدخلين'],k:'#b9b2c4'},
+{id:8,img:'1580587771525-78b9dba3b914',g:['1724582586529-62622e50c0b3','1588854337221-4cf9fa96059c','1615529162924-f8605388461d','1643949719317-4342d8d4031e'],m:'إيجار',t:'دوبلكس',c:'الدمام',d:'النور',n:'دوبلكس بثلاث صالات',ne:'Duplex with three living rooms',p:72000,r:4,ba:4,a:280,f:['سطح','غرفة سائق','مكيفات مركبة'],k:'#c7a58f'},
+{id:9,img:'1512917774080-9991f1c4c750',g:['1600210491892-03d54c0aaf87','1507089947368-19c1da9775ae','1765862835319-18fb6f8caff6','1696987007764-7f8b85dd3033'],m:'بيع',t:'فيلا',c:'الدمام',d:'الشاطئ الغربي',n:'فيلا مودرن بتشطيب فاخر',ne:'Modern villa with luxury finishes',p:3100000,r:6,ba:7,a:520,f:['سمارت هوم','مصعد','مسبح','ملحق'],k:'#c9a46a',nw:1},
+{id:10,img:'1479839672679-a46483c0e7c8',g:['1632829882891-5047ccc421bc','1588854337236-6889d631faa8','1757524808357-01d16abdb1b1','1576698483491-8c43f0862543'],m:'إيجار',t:'شقة',c:'الظهران',d:'الجامعة',n:'شقة غرفتين قرب الجامعة',ne:'Two-bedroom apartment near the university',p:32000,r:2,ba:2,a:105,f:['مؤثثة جزئياً','موقف'],k:'#8fb0c9'}];
 const EN={
 'الكل':'All','الخبر':'Khobar','الدمام':'Dammam','الظهران':'Dhahran',
 'فيلا':'Villa','شقة':'Apartment','دوبلكس':'Duplex','أرض':'Land','بيع':'Sale','إيجار':'Rent',
@@ -349,6 +363,24 @@ function art(t,k,W=480,H=360){
  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${W}" height="${H}" fill="${k}"/>${b}</svg>`;
 }
 const pic=(id,alt,t,k)=>`<div class="ph">${art(t,k)}<img src="${U(id)}" alt="${esc(alt)}" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()"></div>`;
+const photos=o=>[o.img,...(o.g||[])];
+// معرض صور بيتقلّب يمين وشمال (سحب باللمس، أو الأسهم، أو أزرار الكيبورد)
+function gallery(box,o,start,onOpen){
+ const ph=photos(o),n=ph.length;
+ box.innerHTML=`<div class="gal" dir="ltr"><div class="gtrack">${ph.map((id,i)=>`<div class="gs"><img src="${U(id)}" alt="${esc(nm(o))} ${i+1}" ${i?'loading="lazy"':''}></div>`).join('')}</div>${n>1?`<button type="button" class="gnav gp" aria-label="${tr('الصورة السابقة','Previous photo')}">‹</button><button type="button" class="gnav gn" aria-label="${tr('الصورة التالية','Next photo')}">›</button><span class="gcnt" dir="${L==='ar'?'rtl':'ltr'}"></span><div class="gdots">${ph.map(()=>'<i></i>').join('')}</div>`:''}</div>`;
+ const tk=box.querySelector('.gtrack'),cnt=box.querySelector('.gcnt'),dots=[...box.querySelectorAll('.gdots i')],gp=box.querySelector('.gp'),gn=box.querySelector('.gn');
+ let idx=start;
+ const cur=()=>idx;
+ const go=i=>tk.scrollTo({left:Math.max(0,Math.min(n-1,i))*tk.clientWidth,behavior:'smooth'});
+ const upd=()=>{if(tk.clientWidth)idx=Math.round(tk.scrollLeft/tk.clientWidth);const i=idx;if(cnt)cnt.textContent=`${ar(i+1)} / ${ar(n)}`;dots.forEach((d,j)=>d.classList.toggle('on',j===i));if(gp){gp.disabled=i===0;gn.disabled=i===n-1}};
+ tk.addEventListener('scroll',upd,{passive:true});
+ if(gp){gp.onclick=e=>{e.stopPropagation();go(cur()-1)};gn.onclick=e=>{e.stopPropagation();go(cur()+1)}}
+ if(onOpen)tk.addEventListener('click',e=>{if(e.target.tagName==='IMG')onOpen(cur())});
+ requestAnimationFrame(()=>{tk.scrollLeft=start*tk.clientWidth;idx=start;upd()});
+ return {go,cur,n};
+}
+let gNow=null; // المعرض المفتوح حالياً (عشان أزرار الكيبورد)
+addEventListener('keydown',e=>{if(!gNow||!['ArrowLeft','ArrowRight'].includes(e.key))return;const d=$('zm').open?gNow.z:$('dlg').open?gNow.d:null;if(!d)return;e.preventDefault();d.go(d.cur()+(e.key==='ArrowRight'?1:-1))});
 const C=[['الخبر','1545324418-cc1a3fa10c00','#7d8c99'],['الدمام','1624204386084-dd8c05e32226','#6f8aa3'],['الظهران','1600596542815-ffad4c1539a9','#8c8f86']];
 function drawStatic(){
  $('heroPh').innerHTML=pic('1512917774080-9991f1c4c750',tr('فيلا حديثة بمسبح','Modern villa with pool'),'فيلا','#3a4552');
@@ -412,7 +444,7 @@ function draw(){
  R.sort((a,b)=>so==='lo'?a.p-b.p:so==='hi'?b.p-a.p:so==='a'?b.a-a.a:b.id-a.id);
  $('ttl').textContent=onlyFav?tr('المفضلة','Favorites'):(mode==='بيع'?tr('عقارات للبيع','Properties for sale'):tr('عقارات للإيجار','Properties for rent'))+(c!=='الكل'?tr(' في ',' in ')+w(c):'');
  $('cnt').textContent=L==='ar'?`${ar(R.length)} عقار`:`${R.length} ${R.length===1?'property':'properties'}`;
- $('cards').innerHTML=R.length?R.map(o=>`<article class="cd" data-id="${o.id}" tabindex="0"><div class="im">${pic(o.img,nm(o),o.t,o.k)}<div class="bdg"><span>${o.m==='بيع'?tr('للبيع','For sale'):tr('للإيجار','For rent')}</span>${o.nw?`<span class="n">${tr('جديد','New')}</span>`:''}</div><button class="hrt" data-f="${o.id}" aria-label="${tr('أضف للمفضلة','Add to favorites')}" aria-pressed="${favs.has(o.id)}">${I('heart',20)}</button></div><div class="cb"><span class="pr">${price(o)}</span><h3>${nm(o)}</h3><span class="loc">${I('pin',16)}${loc(o)}</span><div class="sp">${specs(o)}</div></div></article>`).join(''):`<div class="none">${onlyFav?tr('لم تُضف أي عقار إلى المفضلة بعد. اضغط على أيقونة القلب في أي عقار.','No favorites yet. Tap the heart on any property.'):tr('لا توجد عقارات مطابقة لهذه المواصفات. جرّب تغيير خيارات البحث.','No properties match. Try changing the filters.')}</div>`;
+ $('cards').innerHTML=R.length?R.map(o=>`<article class="cd" data-id="${o.id}" tabindex="0"><div class="im">${pic(o.img,nm(o),o.t,o.k)}<div class="bdg"><span>${o.m==='بيع'?tr('للبيع','For sale'):tr('للإيجار','For rent')}</span>${o.nw?`<span class="n">${tr('جديد','New')}</span>`:''}</div>${photos(o).length>1?`<span class="nph"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>${ar(photos(o).length)}</span>`:''}<button class="hrt" data-f="${o.id}" aria-label="${tr('أضف للمفضلة','Add to favorites')}" aria-pressed="${favs.has(o.id)}">${I('heart',20)}</button></div><div class="cb"><span class="pr">${price(o)}</span><h3>${nm(o)}</h3><span class="loc">${I('pin',16)}${loc(o)}</span><div class="sp">${specs(o)}</div></div></article>`).join(''):`<div class="none">${onlyFav?tr('لم تُضف أي عقار إلى المفضلة بعد. اضغط على أيقونة القلب في أي عقار.','No favorites yet. Tap the heart on any property.'):tr('لا توجد عقارات مطابقة لهذه المواصفات. جرّب تغيير خيارات البحث.','No properties match. Try changing the filters.')}</div>`;
 }
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;onlyFav=false;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 ['fc','fr','sort'].forEach(i=>$(i).addEventListener('change',()=>{onlyFav=false;draw()}));
@@ -422,10 +454,11 @@ $('find').addEventListener('submit',e=>{e.preventDefault();onlyFav=false;draw();
 $('cityGrid').addEventListener('click',e=>{const b=e.target.closest('.city');if(!b)return;$('fc').value=b.dataset.c;onlyFav=false;draw();$('list').scrollIntoView()});
 $('favBtn').addEventListener('click',()=>needLogin(()=>{onlyFav=true;draw();$('list').scrollIntoView()}));
 function openP(o){
- $('dbody').innerHTML=`${pic(o.img,nm(o),o.t,o.k)}<div class="db"><span class="kick" style="margin:0">${w(o.t)} ${o.m==='بيع'?tr('للبيع','for sale'):tr('للإيجار','for rent')}</span><h3 style="font-size:26px;margin:0">${nm(o)}</h3><span class="loc">${I('pin',16)}${loc(o)}</span><span class="pr" style="font-size:28px">${price(o)}</span><div class="dg"><div><b>${ar(o.a)}</b><span>${tr('م²','m²')}</span></div><div><b>${o.r?ar(o.r):'—'}</b><span>${tr('غرف','Bedrooms')}</span></div><div><b>${o.ba?ar(o.ba):'—'}</b><span>${tr('دورات مياه','Bathrooms')}</span></div><div><b>${o.m==='بيع'?ar(o.p/o.a):ar(o.p/12)}</b><span>${o.m==='بيع'?tr('ريال / م²','SAR / m²'):tr('ريال / شهر','SAR / month')}</span></div></div><div class="feat">${o.f.map(f=>`<span>${w(f)}</span>`).join('')}</div><div class="dact"><a class="btn br" href="#sell" id="tosell">${tr('اطلب زيارة','Request a viewing')}</a>${o.m==='بيع'&&o.t!=='أرض'?`<button class="btn ln" id="tocalc">${tr('احسب القسط','Calculate payment')}</button>`:''}</div></div>`;
- $('dbody').firstElementChild.insertAdjacentHTML('beforeend',`<button class="zbtn" id="zopen" aria-label="${tr('عرض الصورة كاملة','View full photo')}">⤢ ${tr('عرض الصورة كاملة','View full photo')}</button>`);
- const zo=()=>{$('zimg').src=U(o.img);$('zimg').alt=nm(o);$('zm').showModal()};
- $('zopen').onclick=zo;const di=$('dbody').querySelector('.ph img');if(di)di.onclick=zo;
+ $('dbody').innerHTML=`<div id="dgal" style="position:relative"></div><div class="db"><span class="kick" style="margin:0">${w(o.t)} ${o.m==='بيع'?tr('للبيع','for sale'):tr('للإيجار','for rent')}</span><h3 style="font-size:26px;margin:0">${nm(o)}</h3><span class="loc">${I('pin',16)}${loc(o)}</span><span class="pr" style="font-size:28px">${price(o)}</span><div class="dg"><div><b>${ar(o.a)}</b><span>${tr('م²','m²')}</span></div><div><b>${o.r?ar(o.r):'—'}</b><span>${tr('غرف','Bedrooms')}</span></div><div><b>${o.ba?ar(o.ba):'—'}</b><span>${tr('دورات مياه','Bathrooms')}</span></div><div><b>${o.m==='بيع'?ar(o.p/o.a):ar(o.p/12)}</b><span>${o.m==='بيع'?tr('ريال / م²','SAR / m²'):tr('ريال / شهر','SAR / month')}</span></div></div><div class="feat">${o.f.map(f=>`<span>${w(f)}</span>`).join('')}</div><div class="dact"><a class="btn br" href="#sell" id="tosell">${tr('اطلب زيارة','Request a viewing')}</a>${o.m==='بيع'&&o.t!=='أرض'?`<button class="btn ln" id="tocalc">${tr('احسب القسط','Calculate payment')}</button>`:''}</div></div>`;
+ const zo=i=>{$('zm').showModal();gNow.z=gallery($('zbody'),o,i)};
+ gNow={d:gallery($('dgal'),o,0,zo)};
+ $('dbody').firstElementChild.insertAdjacentHTML('beforeend',`<button class="zbtn" id="zopen" aria-label="${tr('عرض الصورة كاملة','View full photo')}">⤢ <span>${tr('عرض الصورة كاملة','View full photo')}</span></button>`);
+ $('zopen').onclick=()=>zo(gNow.d.cur());
  $('dlg').showModal();
  const tc=$('tocalc');if(tc)tc.onclick=()=>{$('cp').value=Math.min(5000000,o.p);calc();$('dlg').close();$('calc').scrollIntoView()};
  $('tosell').onclick=e=>{e.preventDefault();$('dlg').close();needLogin(()=>{$('sx').value=tr('طلب زيارة: ','Viewing request: ')+nm(o)+' (#'+o.id+')';$('sell').scrollIntoView()})};
@@ -434,7 +467,9 @@ $('cards').addEventListener('click',e=>{const h=e.target.closest('.hrt');if(h){e
 $('cards').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('cd'))openP(P.find(p=>p.id==e.target.dataset.id))});
 $('dx').onclick=()=>$('dlg').close();
 $('zx').onclick=()=>$('zm').close();
-$('zm').addEventListener('click',e=>{if(e.target!==$('zx'))$('zm').close()});
+$('zm').addEventListener('click',e=>{if(e.target.tagName==='IMG')$('zm').close()});
+$('zm').addEventListener('close',()=>{if(gNow){const i=gNow.z?.cur();gNow.z=null;if(i!=null&&$('dlg').open)gNow.d.go(i)}});
+$('dlg').addEventListener('close',()=>{gNow=null});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
 // ===== الحاسبة =====
